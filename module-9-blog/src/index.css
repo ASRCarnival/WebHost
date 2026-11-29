@@ -239,6 +239,34 @@ body {
   margin: 0;
 }
 
+
+/* Individual Blog Post Navigation Button */
+.return-posts-button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 22px;
+
+  color: white;
+  background: var(--bayern-red);
+  border: 2px solid var(--bayern-red);
+  border-radius: 7px;
+
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.return-posts-button:hover {
+  color: white;
+  background: var(--bayern-navy);
+  border-color: var(--bayern-navy);
+  transform: translateY(-2px);
+}
+
+
 /* Contact Page Styling */
 .contact-page {
   padding: 28px;
@@ -391,5 +419,218 @@ body {
 
   .contact-page {
     padding: 18px;
+  }
+}
+
+
+/* Homepage Styling */
+.home-page {
+  padding: 40px 28px;
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 rgb(7 29 73 / 5%);
+}
+
+.home-content {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.home-content h1 {
+  margin-top: 0;
+  color: var(--bayern-navy);
+  font-size: clamp(2rem, 5vw, 2.4rem);
+  line-height: 1.2;
+}
+
+.home-content p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.home-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+
+/* Homepage & Login Buttons */
+.home-button {
+  display: inline-block;
+  padding: 12px 22px;
+  color: white;
+  background: var(--bayern-red);
+  border: 2px solid var(--bayern-red);
+  border-radius: 7px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.home-button:hover {
+  color: white;
+  background: var(--bayern-navy);
+  border-color: var(--bayern-navy);
+  transform: translateY(-2px);
+}
+
+.home-button.second-button {
+  color: var(--bayern-navy);
+  background: white;
+  border-color: var(--bayern-navy);
+}
+
+.home-button.second-button:hover {
+  color: white;
+  background: var(--bayern-blue);
+  border-color: var(--bayern-blue);
+}
+
+
+/* Login Page Styling */
+.login-page {
+  padding: 32px 24px;
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 rgb(7 29 73 / 5%);
+}
+
+.login-container {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.login-container h1 {
+  margin-top: 0;
+  color: var(--bayern-navy);
+  text-align: center;
+}
+
+.login-container > p {
+  color: var(--muted);
+  text-align: center;
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.login-container .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.login-container label {
+  color: var(--bayern-navy);
+  font-weight: 700;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 12px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #c8ccd3;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.login-container input:focus {
+  outline: 2px solid var(--bayern-blue);
+  outline-offset: 2px;
+}
+
+.login-container button {
+  align-self: flex-start;
+  padding: 11px 22px;
+  color: white;
+  background: var(--bayern-red);
+  border: 2px solid var(--bayern-red);
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+}
+
+.login-container button:hover {
+  background: var(--bayern-navy);
+  border-color: var(--bayern-navy);
+}
+
+
+/* Navbar Login Button */
+.navbar nav button {
+  padding: 7px 13px;
+  color: white;
+  background: var(--bayern-red);
+  border: 2px solid var(--bayern-red);
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+}
+
+.navbar nav button:hover {
+  background: var(--bayern-navy);
+  border-color: var(--bayern-navy);
+}
+
+
+/* Comment Login Prompt */
+.login-prompt {
+  padding: 14px;
+  color: var(--bayern-navy);
+  background: #f7f8fb;
+  border-left: 5px solid var(--bayern-blue);
+  border-radius: 7px;
+}
+
+.login-prompt a {
+  color: var(--bayern-red);
+  font-weight: 700;
+}
+
+.login-prompt a:hover {
+  color: var(--bayern-navy);
+}
+
+
+/* Responsive Homepage & Login Page */
+@media (max-width: 650px) {
+  .home-page,
+  .login-page {
+    padding: 22px 16px;
+  }
+
+  .home-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-button {
+    text-align: center;
+  }
+
+  .login-container button {
+    width: 100%;
   }
 }

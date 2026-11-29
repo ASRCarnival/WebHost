@@ -2,12 +2,14 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate
 } from "react-router";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ProtectedRoute from "./components/ProtectedRoute";
 
+import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/LoginPage";
 import BlogPostsPage from "./pages/BlogPostsPage";
 import IndividualPostPage from "./pages/IndividualPostPage";
 import ContactPage from "./pages/ContactPage";
@@ -23,9 +25,27 @@ function App() {
             <main className="container">
 
               <Routes>
-                <Route path="/" element={<Navigate to="/posts" replace />} />
-                <Route path="/posts" element={<BlogPostsPage />} />
-                <Route path="/posts/:postId" element={<IndividualPostPage />} />
+                <Route path="/" element={<HomePage />} />
+                <Route path="/login" element={<LoginPage />} />
+
+                <Route
+                  path="/posts"
+                  element={
+                    <ProtectedRoute>
+                      <BlogPostsPage />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route
+                  path="/posts/:postId"
+                  element={
+                    <ProtectedRoute>
+                      <IndividualPostPage />
+                    </ProtectedRoute>
+                  }
+                />
+
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="*" element={<h1>Page Not Found</h1>} />
               </Routes>

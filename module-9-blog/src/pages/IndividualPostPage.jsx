@@ -1,5 +1,3 @@
-/* PART 2 UPDATE 01 - Apply dynamic routing & recover user's info from a post.*/
-
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import BlogPost from "../components/BlogPost";
@@ -83,7 +81,9 @@ function IndividualPostPage() {
         return (
             <section className="individual-post-page">
                 <h1>Post Not Found</h1>
-                <Link to="/posts">Return to Blog Posts</Link>
+                <Link to="/posts" className="return-posts-button">
+                    Return to Blog Posts
+                </Link>
             </section>
         );
     }
@@ -100,7 +100,9 @@ function IndividualPostPage() {
                 </div>
             )}
             <CommentSection postId={post.id} />
-            <Link to="/posts">Return to Blog Posts</Link>
+            <Link to="/posts" className="return-posts-button">
+                Return to Blog Posts
+            </Link>
         </section>
     );
 }

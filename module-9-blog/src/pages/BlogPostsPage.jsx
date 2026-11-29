@@ -1,5 +1,3 @@
-/* Part 1 UPDATE 02 - Fetch blog posts using FETCH.*/
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import BlogPost from "../components/BlogPost";

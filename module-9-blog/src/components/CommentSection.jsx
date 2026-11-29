@@ -1,11 +1,15 @@
-/* PART 3 Update 01 - Fetch Comments from the API*/
-
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import CommentList from "./CommentList";
 import CommentForm from "./CommentForm";
+import useAuth from "../context/useAuth.js";
 
 
 function CommentSection({ postId }) {
+
+    // Retrieve the authentication status from the context.
+    const { isAuthenticated, user } = useAuth();
+
     // Store comments from API.
     const [comments, setComments] = useState([]);
 
@@ -99,8 +103,20 @@ function CommentSection({ postId }) {
                 <>
                     {comments.length === 0 && <p>No comments yet.</p>}
                     <CommentList comments={comments} />
-                </>}
-            <CommentForm onAddComment={handleAddComment} />
+                </>
+            }
+
+            {isAuthenticated ? (
+                <CommentForm
+                    onAddComment={handleAddComment}
+                    username={user.username}
+                />
+            ) : (
+                <p className="login-prompt">
+                    Reminder: You must be logged in to add a comment.
+                    Please <Link to="/login">log in</Link> to participate in the discussion.
+                </p>
+            )}
         </section>
     );
 }

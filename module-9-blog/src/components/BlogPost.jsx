@@ -1,5 +1,3 @@
-// Part 1 UPDATE 01 - BlogPost must accommodate both local and API data.
-
 function BlogPost({ post, preview = false }) {
     // Must support both the previous local data and the upcoming API data.
     const content = post.body || post.content || "";
